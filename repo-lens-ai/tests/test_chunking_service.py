@@ -407,3 +407,81 @@ def test_chunk_repository_file_jsx():
         )
 
         assert result == ["jsx_chunk"]
+
+
+def test_chunk_repository_file_markdown():
+    extracted_file = {
+        "extension": ".md",
+        "content": "# Introduction\n\nWelcome.",
+        "path": "README.md"
+    }
+
+    with patch(
+        "app.services.chunking_service.chunk_documentation_file"
+    ) as mock_chunker:
+
+        mock_chunker.return_value = []
+
+        result = chunk_repository_file(
+            extracted_file=extracted_file,
+            repository_name="test-repo"
+        )
+
+        mock_chunker.assert_called_once_with(
+            extracted_file=extracted_file,
+            repository_name="test-repo"
+        )
+
+        assert result == []
+
+
+def test_chunk_repository_file_rst():
+    extracted_file = {
+        "extension": ".rst",
+        "content": "Introduction\n============\n\nWelcome.",
+        "path": "CONTRIBUTING.rst"
+    }
+
+    with patch(
+        "app.services.chunking_service.chunk_documentation_file"
+    ) as mock_chunker:
+
+        mock_chunker.return_value = []
+
+        result = chunk_repository_file(
+            extracted_file=extracted_file,
+            repository_name="test-repo"
+        )
+
+        mock_chunker.assert_called_once_with(
+            extracted_file=extracted_file,
+            repository_name="test-repo"
+        )
+
+        assert result == []
+
+
+def test_chunk_repository_file_txt():
+    extracted_file = {
+        "extension": ".txt",
+        "content": "This is a paragraph.",
+        "path": "NOTES.txt"
+    }
+
+    with patch(
+        "app.services.chunking_service.chunk_documentation_file"
+    ) as mock_chunker:
+
+        mock_chunker.return_value = []
+
+        result = chunk_repository_file(
+            extracted_file=extracted_file,
+            repository_name="test-repo"
+        )
+
+        mock_chunker.assert_called_once_with(
+            extracted_file=extracted_file,
+            repository_name="test-repo"
+        )
+
+        assert result == []
